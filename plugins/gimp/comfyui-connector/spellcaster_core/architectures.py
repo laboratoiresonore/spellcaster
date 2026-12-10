@@ -18,7 +18,7 @@ Before this registry, these properties were scattered across:
 Now, each architecture is ONE ArchConfig entry that centralises all behaviour.
 Adding a new model = adding one registration via _reg().
 
-SUPPORTED ARCHITECTURES (as of October 2026):
+SUPPORTED ARCHITECTURES (as of December 2026):
   Image (fully-registered):
     - sd15: Stable Diffusion 1.5 (512x512, checkpoint-based)
     - sdxl: Stable Diffusion XL (1024x1024, checkpoint-based)
@@ -30,19 +30,27 @@ SUPPORTED ARCHITECTURES (as of October 2026):
     - chroma: Chroma (Flux-shape, separate loaders)
     - flux1dev: Flux Development (1024x1024, separate loaders, dual CLIP)
     - flux2klein: Flux 2 Klein (distilled, 4 steps, separate loaders, custom sampler)
+    - flux2dev: Flux 2 Dev (non-distilled, 20 steps, separate loaders, Mistral-3-Small cond)
+    - flux3klein: Flux 3 Klein (16 steps, separate loaders, Flux-3-CLIP)
     - flux_kontext: Flux with edit instructions (experimental, separate loaders)
+    - krea2: Krea 2 (SDXL-ish, separate loaders, 8 steps)
+    - qwen_image: Qwen-Image 2.1 (separate loaders, Qwen-image CLIP)
   Video (fully-registered):
     - wan: Wan 2.x i2v/t2v/animate (separate loaders)
-    - ltx: Lightricks LTX video (separate loaders)
+    - ltx: Lightricks LTX video 2.x (separate loaders)
     - seedvr: SeedVR video restoration (separate loaders)
     - cogvideo: CogVideoX (separate loaders)
     - framepack: FramePack long-video stitching (separate loaders)
     - hunyuan_video: Tencent HunyuanVideo (separate loaders)
     - mochi: Mochi 1 (separate loaders)
+    - skyreels: SkyReels-V2 540p DF / I2V (Wan-compatible cond+VAE)
+    - longcat: LongCat long-video / avatar (WanVideoWrapper-based)
+    - minimax_h3: MiniMax-H3 video (separate loaders, MiniMax CLIP+VAE)
   Other (fully-registered):
     - lumina2: Lumina 2 (separate loaders)
     - hunyuan_3d: Hunyuan3D image-to-3D (separate loaders)
     - supir: SUPIR upscaler/restorer (separate loaders)
+    - aurasr: AuraSR v2 GAN-based 4x super-resolution (custom wrapper)
 
   Also registered as stubs (``registered=False`` — detected but not yet
   wired for workflows): ``sd3``, ``sd3_turbo``, ``hunyuan_dit``,
