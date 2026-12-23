@@ -144,8 +144,9 @@ def collect_recent_commits() -> str:
     # name; per-dev override via DISTRO_REPO_NAME).
     distro_name = os.environ.get("DISTRO_REPO_NAME", "")
     out_lines = []
-    targets = [("spellcaster", REPO),
-               ("spellcaster_NSFW", Path.home() / "spellcaster_NSFW")]
+    # The public tool names only the SFW repo. Any sibling edition is
+    # resolved from DISTRO_REPO_NAME (env), never baked in by name here.
+    targets = [("spellcaster", REPO)]
     if distro_name:
         targets.insert(1, ("distro-runtime", Path.home() / distro_name))
     for repo_label, repo_path in targets:
@@ -167,8 +168,7 @@ def collect_open_prs() -> str:
     org = os.environ.get("GITHUB_ORG", "laboratoiresonore")
     distro_name = os.environ.get("DISTRO_REPO_NAME", "")
     out_lines = []
-    targets = [(f"{org}/spellcaster", "spellcaster"),
-               (f"{org}/spellcaster_NSFW", "spellcaster_NSFW")]
+    targets = [(f"{org}/spellcaster", "spellcaster")]
     if distro_name:
         targets.insert(1, (f"{org}/{distro_name}", "distro-runtime"))
     for repo_slug, label in targets:

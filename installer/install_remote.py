@@ -66,10 +66,29 @@ NSFW_MODEL_PATTERNS = [
     "uncensored",
 ]
 # GitHub repos per edition
-SFW_REPO  = "laboratoiresonore/spellcaster"
-NSFW_REPO = os.environ.get("SPELLCASTER_NSFW_REPO", "")
-# Empty default = SFW build. NSFW build sets the env var (or patches
-# this line at build time) to point at the private downstream variant.
+SFW_REPO = "laboratoiresonore/spellcaster"
+
+
+def resolve_edition_repo(alt_repo: str | None = None) -> tuple[str, bool]:
+    """Select which repo this build installs from -- the wall between editions.
+
+    Empty/unset alt repo -> the public SFW repo, is_sfw True: the only repo a
+    public build ever targets. Any filled value selects a separate, non-public
+    edition (is_sfw False). The alt repo comes from a neutral runtime setting
+    (SPELLCASTER_ALT_REPO); the public tree never names, nor falls back to, a
+    specific private edition. A non-public build supplies its own value at
+    build time (and may add its own earlier-named fallback on its own side).
+    """
+    alt = (os.environ.get("SPELLCASTER_ALT_REPO", "") if alt_repo is None
+           else (alt_repo or "")).strip()
+    if not alt:
+        return SFW_REPO, True
+    return alt, False
+
+
+EDITION_REPO, IS_SFW_BUILD = resolve_edition_repo()
+# Back-compat alias: empty on a SFW build, the alt repo on a non-SFW build.
+NSFW_REPO = "" if IS_SFW_BUILD else EDITION_REPO
 
 # ANSI colors
 if sys.stdout and sys.stdout.isatty() and (os.name != "nt" or os.environ.get("WT_SESSION")):

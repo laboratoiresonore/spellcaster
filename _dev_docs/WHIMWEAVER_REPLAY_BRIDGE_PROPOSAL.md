@@ -251,8 +251,8 @@ scope of the audit item.
    auto-promotes a "better" portrait to canonical once we have N
    variations and a face-CLIP score? Out of scope for this PR.
 6. **NSFW divergence** — `asset_gallery.py` is currently byte-identical
-   in `spellcaster` and `spellcaster_NSFW`. We're mirroring this change
-   into NSFW. If NSFW ever diverges these helpers should stay in sync.
+   in the public and private edition trees. We're mirroring this change
+   into the private edition. If it ever diverges these helpers should stay in sync.
 
 ## Files touched
 
@@ -260,7 +260,7 @@ scope of the audit item.
   three helpers + private support functions (~270 LOC).
 - `_dev_docs/WHIMWEAVER_REPLAY_BRIDGE_PROPOSAL.md` — this doc.
 
-Mirrored into `spellcaster_NSFW` at the same path so both ecosystems
+Mirrored into the private edition at the same path so both ecosystems
 expose the same proxy surface.
 
 No whimweaver code changes. The audit constraint "No whimweaver code
