@@ -671,7 +671,7 @@ def enumerate_manifest() -> list[dict[str, Any]]:
 #   2 -> 3: optional ``nsfw`` field per method (producer-side SSoT for
 #           NSFW classification; sourced from workflows.NSFW_METHODS,
 #           with local fallback for stale trees). Mirrors the bump that
-#           landed in spellcaster_NSFW; the SFW manifest gains the
+#           landed in the private edition; the SFW manifest gains the
 #           ``nsfw: true`` tags so cross-repo consumers see a consistent
 #           wire shape regardless of which channel served the manifest.
 # Consumers that parse this manifest are required to tolerate the

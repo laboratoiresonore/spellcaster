@@ -8,7 +8,7 @@ Generated 2026-06-06. Dense reference for future Claude sessions.
 
 Stale-copy triage:
 - `C:\Users\legui\spellcaster-antenna-src\antenna` — STALE clone of the spellcaster repo. `main` has diverged **295 ahead / 1101 behind origin**, last touch 2026-04-25, dirty working tree with stomped sibling files (`comfyui-spellcaster/`, GIMP connector). Do not edit; do not pull from. The `-antenna-src` directory name is misleading — it is not a separate antenna repo, it is just an aging full-spellcaster clone.
-- `C:\Users\legui\spellcaster_NSFW\antenna` — DOWNSTREAM auto-patched mirror. Last antenna touch 2026-05-01 commit `e175e9b` "NSFW build: auto-patched from public repo". `heartbeat.py` already drifted from canonical (canonical updated 2026-05-03 / NSFW mirror still on the older copy). Edits here will be clobbered by the next NSFW auto-patch run from spellcaster main.
+- The private edition's downstream antenna clone (under the owner's home) — DOWNSTREAM auto-patched mirror. Last antenna touch 2026-05-01 commit `e175e9b` "NSFW build: auto-patched from public repo". `heartbeat.py` already drifted from canonical (canonical updated 2026-05-03 / NSFW mirror still on the older copy). Edits here will be clobbered by the next NSFW auto-patch run from spellcaster main.
 
 Canonical confirmation: only `spellcaster/antenna` has `origin → laboratoiresonore/spellcaster` AND fast-forward parity with origin/main on antenna paths; latest antenna commit on main is `52d3932 2026-05-03 chore(privacy): scrub host-name leaks` and on any branch `1c97f6f 2026-06-04 feat(antenna): add LM Studio connector` (branch `fix/gimp_batch-3.0.4-pdb-signature`, no diff vs main for antenna/ — branch is gimp-focused).
 
@@ -96,7 +96,7 @@ Theme: **April was build-out, May was privacy hardening, June restarted with the
 - **No `TODO`/`FIXME`/`XXX`/`HACK` markers** anywhere in `antenna/` (grep is empty).
 - **No `CHANGELOG.md`, `TODO.md`, `VIBECODER.md`, or `CLAUDE.md` inside `antenna/`** — only `README.md`. The parent repo's `VIBECODER.md` does not enumerate antenna scope either. **Finding: antenna lacks its own Claude/vibe-coder runbook**; sessions touching antenna depend on `DEEP_DIVE.md:866-882` for context.
 - **Un-merged active branches** that touch antenna (only):
-  - `feat/nsfw-source-annotations-2026-05-15` — checked-out on `spellcaster_NSFW/antenna`; antenna delta is `heartbeat.py` only.
+  - `feat/nsfw-source-annotations-2026-05-15` — checked-out on the private edition's antenna clone; antenna delta is `heartbeat.py` only.
   - `fix/gimp_batch-3.0.4-pdb-signature` (current branch) — no antenna diff vs main.
   - The Jun 04 commit `1c97f6f` (LM Studio connector) appears on local checkout but its branch attribution from `git log --all` suggests it's pre-merge on main; verify before any antenna PR.
 - README phase-2 stubs `POST /install-node` and `POST /install-model` still return **501 `not_yet_implemented`** (per `README.md:88-92`). This is the longest-standing open item.

@@ -79,7 +79,7 @@ if not _GUILD_AUTH_TOKEN:
                 _runtime_token = _tf.read().strip()
             if _runtime_token:
                 _GUILD_AUTH_TOKEN = _runtime_token
-                _GUILD_REPO = os.environ.get("SPELLCASTER_NSFW_GUILD_REPO", _GUILD_REPO)
+                _GUILD_REPO = os.environ.get("SPELLCASTER_ALT_GUILD_REPO", _GUILD_REPO)
                 print(f"  [Guild] NSFW token detected from nsfw/.github_token — switching to NSFW edition")
         except Exception:
             pass

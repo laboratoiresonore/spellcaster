@@ -56,7 +56,7 @@ H6 SFW/NSFW
 The HF and Civitai queries can return NSFW content. The tool reads the
 SFW canon (`lora_calibrations_sfw.json`) only by default; NSFW upgrade
 research lives in the NSFW pipeline (a future
-``tools/upgrade_research_nsfw.py`` that lives in `spellcaster_NSFW`).
+``tools/upgrade_research_nsfw.py`` in the private edition).
 
 Usage
 -----

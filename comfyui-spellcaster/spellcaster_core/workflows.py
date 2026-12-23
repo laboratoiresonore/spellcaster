@@ -226,7 +226,7 @@ except ImportError:
 # absent, so old SFW trees that haven't been mirrored still work).
 #
 # Mirror invariant: this constant MUST be byte-identical between the
-# spellcaster (SFW) and spellcaster_NSFW trees. The two workflows.py
+# public (SFW) and private edition trees. The two workflows.py
 # files are mirrored by ``tests/mirror_drift.py`` within each repo and
 # by ``tests/cross_repo_drift.py`` across repos.
 #
